@@ -18,4 +18,3 @@ import 'dotenv/config';
 //   await expect(page.getByRole('heading', { name: 'Installation' })).toBeVisible();
 // });
 
-console.log(process.env.BASE_URL);

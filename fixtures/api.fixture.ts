@@ -7,7 +7,8 @@ import dotenv from "dotenv";
 
 dotenv.config();
 const email = process.env.TEST_USER_EMAIL;
-const password = process.env.TEST_USER_PASSWORD
+const password = process.env.TEST_USER_PASSWORD;
+const baseurl = process.env.BASE_URL;
 
 type ApiFixtures = {
   orderAPI: OrderAPI;
@@ -21,7 +22,7 @@ type ApiFixtures = {
 export const test = baseTest.extend<ApiFixtures>({
   authToken: async ({ request }, use) => {
      await request.post(
-      "https://practice.expandtesting.com/notes/api/users/register",
+      `${baseurl}/users/register`,
       {
         data: {
           email: email,
@@ -31,7 +32,7 @@ export const test = baseTest.extend<ApiFixtures>({
       }
     );
     const res = await request.post(
-      "https://practice.expandtesting.com/notes/api/users/login",
+      `${baseurl}/users/login`,
       {
         data: {
           email: email,
@@ -47,7 +48,7 @@ export const test = baseTest.extend<ApiFixtures>({
       );
     }
     await use(body.data.token);
-    await request.delete("https://practice.expandtesting.com/notes/api/users/delete-account",{
+    await request.delete(`${baseurl}/users/delete-account`,{
       headers:{
         "accept":"application/json",
         "x-auth-token":body.data.token,
@@ -80,7 +81,7 @@ createdUserIds: async ({ request }, use) => {
   await Promise.all(
     cleanupTokens.map((token) =>
       request.delete(
-        "https://practice.expandtesting.com/notes/api/users/me",
+        `${baseurl}/users/me`,
         { headers: { "x-auth-token": token } }
       )
     )
