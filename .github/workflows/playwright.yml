@@ -1,13 +1,27 @@
 name: Playwright Tests
 on:
-  push:
-    branches: [ main, master ]
+  workflow_dispatch:
+    inputs:
+      test-file:
+        description: 'Test file to run (e.g., user.spec.ts or auth.spec.ts)'
+        required: true
+        default: 'user.spec.ts'
+        type: choice
+        options:
+          - user.spec.ts
+          - auth.spec.ts
+  # push:
+  #   branches: [ main, master ]
   # pull_request:
   #   branches: [ main, master ]
 jobs:
   test:
     timeout-minutes: 60
     runs-on: ubuntu-latest
+    env:
+      BASE_URL: ${{ secrets.TEST_URL }}
+      TEST_USER_EMAIL: ${{ secrets.TEST_USER_EMAIL }}
+      TEST_USER_PASSWORD: ${{ secrets.TEST_USER_PASSWORD }}
     steps:
     - uses: actions/checkout@v4
     - uses: actions/setup-node@v4
@@ -17,10 +31,8 @@ jobs:
       run: npm ci
     - name: Install Playwright Browsers
       run: npx playwright install --with-deps
-    - name: Run Playwright test user.spec.ts
-      run: npx playwright test user.spec.ts --reporter=html --output=playwright-report
-    - name: Run Playwright test auth.spec.ts
-      run: npx playwright test auth.spec.ts --reporter=html --output=playwright-report  
+    - name: Run selected test
+      run: npx playwright test ${{ github.event.inputs.test-file }} --reporter=html --output=playwright-report  
     - uses: actions/upload-artifact@v4
       if: ${{ !cancelled() }}
       with:
