@@ -1,4 +1,3 @@
-// api/users.api.ts
 import { BaseAPI } from "./base.api";
 
 export interface User {
@@ -16,7 +15,6 @@ export class UserAPI extends BaseAPI {
   async create(
     payload: Omit<User, "id" | "createdAt">,
   ) {
-    // POST /users/register — no trailing 's' on register
     const body = await this.post<{ data: any }>(
       "/users/register",
       payload as Record<string,string>,
@@ -45,17 +43,15 @@ export class UserAPI extends BaseAPI {
     payload: Partial<User>,
     token: string
   ): Promise<User> {
-    // Moved to base.api patch() — was passing string literal 'payload' before
     const body = await this.patch<{ data: User }>(
       `/users/profile`,
-      payload,  // was the string "payload" — now the actual variable
+      payload, 
       token
     );
     return body.data;
   }
 
   async deleteMe(token: string): Promise<void> {
-    // This API deletes by token identity — endpoint is /users/me, no ID
     return super.delete("/users/delete-account", token);
   }
 }

@@ -1,4 +1,3 @@
-// api/base.api.ts
 import { APIRequestContext } from "@playwright/test";
 import { User } from "./users.api";
 import dotenv from "dotenv";
@@ -12,7 +11,6 @@ export class BaseAPI {
     protected baseURL: string=process.env.BASE_URL??'',
   ) {}
 
-  // Single helper — all auth in this API uses x-auth-token
  private authHeader(token?: string): Record<string, string> {
     return token ? { "x-auth-token": token } : {};
   }
