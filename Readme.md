@@ -8,7 +8,7 @@ A data-driven API testing framework built with **Playwright** and **TypeScript**
 
 ```
 ├── .github/workflows/
-│   └── playwright.yml          # Runs tests automatically on every push
+│   └── playwright.yml          # Runs tests on every push and pull request
 ├── api/
 │   ├── base.api.ts             # Core HTTP handler — builds requests with dynamic headers and base URL
 │   └── users.api.ts            # User-specific API methods (create, get, update, delete)
@@ -20,7 +20,7 @@ A data-driven API testing framework built with **Playwright** and **TypeScript**
 ├── tests/
 │   ├── authentication.spec.ts  # Login and auth test cases
 │   └── user.spec.ts            # User CRUD test cases
-├── .env                        # Base URL, secrets (not committed to Git)
+├── .env                        # Optional BASE_URL override (not committed to Git)
 ├── data.ts                     # Shared TypeScript types
 ├── playwright.config.ts        # Playwright settings (base URL, timeouts, reporters)
 └── package.json                # Dependencies and run scripts
@@ -74,6 +74,8 @@ A data-driven API testing framework built with **Playwright** and **TypeScript**
 ---
 
 ## Running Tests
+
+Tests run against the public [Notes API](https://practice.expandtesting.com/notes/api/api-docs/) by default. Each test creates its own user with a unique email and deletes it afterwards. The order tests are skipped because this API has no `/orders` endpoint.
 
 ```bash
 npm install                         # Install dependencies

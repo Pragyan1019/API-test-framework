@@ -1,39 +1,24 @@
-import {expect,test} from "../fixtures/api.fixture"
-import { Auth_Data,UserPayload } from "../data";
-import dotenv from "dotenv";
+import { expect, test } from "../fixtures/api.fixture";
+import { Auth_Data, UserPayload, uniqueEmail } from "../data";
 
+test.describe("Authentication", () => {
+  Auth_Data.valid.forEach(({ scenario, name, email, password }: UserPayload) => {
+    test(`Valid-${scenario}`, async ({ userAPI, cleanupTokens }) => {
+      const newEmail = uniqueEmail(email);
+      await userAPI.create({ email: newEmail, name, password });
+      const loginUser = await userAPI.login({ email: newEmail, password });
+      cleanupTokens.push(loginUser.token);
 
-dotenv.config();
+      expect(loginUser.email).toBe(newEmail);
+      expect(loginUser.token).toBeTruthy();
+    });
+  });
 
-test.describe('Authentication',()=>{
-    Auth_Data.valid.forEach(({scenario,name,email,password}:UserPayload)=>{
-        test(`Valid-${scenario}`,async({userAPI})=>{
-            try{const createUser= await userAPI.create({
-                email:email,
-                name:name,
-                password:password
-            })
-            const loginuser= await userAPI.login({
-                email:email,
-                password:password
-            })
-            expect(loginuser).toBeDefined();
-        }catch(error){
-            throw new Error(`${error}`)
-        }
-        })
-    })
-    Auth_Data.invalid.forEach(({scenario,name,email,password,expectedError}:UserPayload)=>{
-        test(`Invalid-${scenario}`,async({userAPI})=>{
-            try {   
-                await userAPI.login({
-                    email:email,
-                    password:password
-                })
-            } catch (error:any) {
-                expect(error.message).toContain(expectedError!);
-            }
-        })
-    })
-
-})
+  Auth_Data.invalid.forEach(({ scenario, email, password, expectedError }: UserPayload) => {
+    test(`Invalid-${scenario}`, async ({ userAPI }) => {
+      await expect(
+        userAPI.login({ email, password }),
+      ).rejects.toThrow(`[${expectedError}]`);
+    });
+  });
+});
