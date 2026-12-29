@@ -25,9 +25,10 @@ export class BaseAPI {
     if (!res.ok()) {
       const err = await res.json().catch(() => ({}));
       throw new Error(
-        `POST ${path} failed [${res.status()}]: ${JSON.stringify(err)}`,
+        `GET ${path} failed [${res.status()}]: ${JSON.stringify(err)}`,
       );
-    }    return res.json();
+    }
+    return res.json();
   }
   
 

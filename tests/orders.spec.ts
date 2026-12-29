@@ -1,7 +1,9 @@
 import {expect,test} from "../fixtures/api.fixture";
 import { testData } from "../data";
 
-test.describe("Orders API", async () => {
+// Skipped: the Notes API used by this project has no /orders endpoint (it returns 404).
+// Enable these once the framework points at an API that supports orders.
+test.describe.skip("Orders API", () => {
     test('creating an order', async ({ orderAPI,authToken,createdOrderIds }) => {
         const order = await orderAPI.create(testData.create(), authToken);
         createdOrderIds.push(order.id);

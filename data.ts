@@ -17,6 +17,12 @@ export const  testData = {
     }
 }
 
+// Adds a unique suffix so repeated and parallel runs never reuse an email.
+export const uniqueEmail = (email: string) => {
+    const [name, domain] = email.split("@");
+    return `${name}.${Date.now()}${Math.floor(Math.random() * 1e6)}@${domain}`;
+};
+
 import authData from "./data/auth.data.json"
 import userData from "./data/user.data.json"
 
